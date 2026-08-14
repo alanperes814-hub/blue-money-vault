@@ -3,7 +3,8 @@ import { useRef, useState } from "react";
 import { Quiz } from "@/components/Quiz";
 import heroBundle from "@/assets/hero-bundle.jpg";
 
-const CHECKOUT = "https://pay.kiwify.com.br/CHECKOUT_LINK_AQUI";
+const CHECKOUT_MONTHLY = "https://pay.kiwify.com.br/CHECKOUT_MENSAL_AQUI";
+const CHECKOUT_ANNUAL = "https://pay.kiwify.com.br/CHECKOUT_ANUAL_AQUI";
 
 const TITLE = "A Mente do Dinheiro — Ecossistema Completo Dravix";
 const DESCRIPTION =
@@ -75,10 +76,10 @@ const TESTIMONIALS = [
   },
 ];
 
-function CTA({ children, size = "lg" }: { children: React.ReactNode; size?: "lg" | "md" }) {
+function CTA({ children, href = CHECKOUT_ANNUAL, size = "lg" }: { children: React.ReactNode; href?: string; size?: "lg" | "md" }) {
   return (
     <a
-      href={CHECKOUT}
+      href={href}
       className={`glow inline-flex items-center justify-center rounded-full font-extrabold tracking-tight text-primary-foreground transition-transform hover:scale-[1.02] ${
         size === "lg" ? "px-10 py-5 text-lg sm:text-xl" : "px-7 py-3.5 text-base"
       }`}
@@ -269,19 +270,26 @@ function Index() {
                   </div>
 
                   <div className="rounded-3xl bg-secondary/50 p-10 text-center">
-                    <p className="text-sm font-semibold text-muted-foreground">
-                      Preço de lançamento
-                    </p>
-                    <p className="mt-3 font-display text-6xl font-extrabold tracking-tight sm:text-7xl">
-                      R$ 97
-                    </p>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      ou 12x de R$ 9,90 · pagamento único
-                    </p>
-                    <div className="mt-8">
-                      <CTA>Quero o ecossistema completo</CTA>
+                    <p className="text-sm font-semibold text-muted-foreground">Escolha a forma de pagamento</p>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-2xl border border-border bg-background/40 p-5">
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">Mensal</p>
+                        <p className="mt-2 text-4xl font-extrabold">R$ 27</p>
+                        <p className="mt-1 text-xs text-muted-foreground">por mês</p>
+                        <div className="mt-5">
+                          <CTA href={CHECKOUT_MONTHLY} size="md">Assinar mensal</CTA>
+                        </div>
+                      </div>
+                      <div className="rounded-2xl border border-primary/40 bg-background/40 p-5">
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Anual</p>
+                        <p className="mt-2 text-4xl font-extrabold">Plano anual</p>
+                        <p className="mt-1 text-xs text-muted-foreground">pagamento anual</p>
+                        <div className="mt-5">
+                          <CTA href={CHECKOUT_ANNUAL} size="md">Assinar anual</CTA>
+                        </div>
+                      </div>
                     </div>
-                    <p className="mt-4 text-xs text-muted-foreground">
+                    <p className="mt-6 text-xs text-muted-foreground">
                       Acesso imediato · Garantia incondicional de 7 dias
                     </p>
                   </div>
@@ -318,10 +326,11 @@ function Index() {
                 <span className="text-gradient-blue">a sua mente.</span>
               </h2>
               <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-                Comece hoje com os cinco produtos por R$ 97.
+                Escolha mensal ou anual e comece hoje.
               </p>
-              <div className="mt-10">
-                <CTA>Garantir meu acesso agora</CTA>
+              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <CTA href={CHECKOUT_MONTHLY}>Mensal · R$ 27/mês</CTA>
+                <CTA href={CHECKOUT_ANNUAL}>Anual · melhor condição</CTA>
               </div>
             </div>
           </section>
