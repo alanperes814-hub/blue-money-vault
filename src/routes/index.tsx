@@ -68,15 +68,23 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background">
-      <section className="bg-hero relative overflow-hidden px-6 pb-24 pt-24 sm:pt-32">
+      {/* QUESTIONÁRIO LOGO NO INÍCIO */}
+      <section id="quiz" className="bg-hero px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-4xl leading-[1.05] sm:text-6xl">Antes do preço,<br /><span className="text-gradient-blue">o diagnóstico.</span></h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">Responda 5 perguntas rápidas e libere sua oferta personalizada.</p>
+        </div>
+        <div className="mt-10">
+          {unlocked ? <div className="glass mx-auto max-w-2xl rounded-3xl p-10 text-center"><p className="text-xs font-bold uppercase tracking-[0.28em] text-primary">Diagnóstico concluído</p><h3 className="mt-4 text-3xl">Sua oferta foi liberada</h3><p className="mt-3 text-muted-foreground">Role para baixo para ver o plano montado a partir das suas respostas.</p></div> : <Quiz onComplete={handleComplete} />}
+        </div>
+      </section>
+
+      <section className="bg-hero relative overflow-hidden px-6 pb-24 pt-16 sm:pt-24">
         <div className="mx-auto max-w-5xl text-center">
           <span className="glass inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.28em] text-muted-foreground">Dravix</span>
           <h1 className="mt-8 text-5xl leading-[0.95] sm:text-7xl md:text-8xl">A Mente<br /><span className="text-gradient-blue">do Dinheiro</span></h1>
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">O ecossistema completo para transformar a sua relação com o dinheiro — começando pela única coisa que sempre esteve no controle: a sua mente.</p>
-          <div className="mt-10 flex flex-col items-center gap-4">
-            <a href="#quiz" className="glow inline-flex items-center justify-center rounded-full px-10 py-5 text-lg font-extrabold text-primary-foreground transition-transform hover:scale-[1.02]" style={{ background: "var(--gradient-blue)" }}>Descobrir meu perfil financeiro</a>
-            <p className="text-sm text-muted-foreground">5 produtos · acesso imediato · 7 dias de garantia</p>
-          </div>
+          <div className="mt-10 flex flex-col items-center gap-4"><p className="text-sm text-muted-foreground">5 produtos · acesso imediato · 7 dias de garantia</p></div>
           <div className="glass glow mx-auto mt-16 overflow-hidden rounded-[2rem] p-2"><img src={heroBundle} alt="Os cinco produtos do ecossistema A Mente do Dinheiro" width={1408} height={1008} className="w-full rounded-[1.6rem]" /></div>
           <div className="mt-10 grid gap-3 sm:grid-cols-5">{PRODUCTS.map((p) => <div key={p.tag} className="glass rounded-2xl px-4 py-5"><p className="text-xs font-bold tracking-[0.2em] text-primary">{p.tag}</p><p className="mt-2 text-sm font-bold leading-snug">{p.name}</p></div>)}</div>
         </div>
@@ -85,8 +93,6 @@ function Index() {
       <section className="px-6 py-28"><div className="mx-auto max-w-5xl"><h2 className="max-w-3xl text-4xl leading-[1.05] sm:text-6xl">Cinco peças.<br /><span className="text-muted-foreground">Um sistema só.</span></h2><div className="mt-14 grid gap-5 md:grid-cols-2">{PRODUCTS.map((p, i) => <div key={p.tag} className={`glass rounded-3xl p-8 transition-shadow hover:shadow-[var(--shadow-glow)] ${i === PRODUCTS.length - 1 ? "md:col-span-2" : ""}`}><p className="text-xs font-bold tracking-[0.3em] text-primary">{p.tag}</p><h3 className="mt-4 text-2xl leading-tight sm:text-3xl">{p.name}</h3><p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{p.desc}</p></div>)}</div></div></section>
 
       <section className="px-6 pb-28"><div className="mx-auto max-w-5xl"><h2 className="text-4xl leading-[1.05] sm:text-6xl">Para quem é</h2><div className="mt-12 grid gap-4 sm:grid-cols-2">{AUDIENCE.map((a) => <div key={a} className="flex items-start gap-4 rounded-2xl bg-secondary/40 p-6"><span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: "var(--gradient-blue)" }} /><p className="font-semibold leading-relaxed">{a}</p></div>)}</div></div></section>
-
-      <section id="quiz" className="bg-hero px-6 py-28"><div className="mx-auto max-w-3xl text-center"><h2 className="text-4xl leading-[1.05] sm:text-6xl">Antes do preço,<br /><span className="text-gradient-blue">o diagnóstico.</span></h2><p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">Responda 5 perguntas rápidas e libere sua oferta personalizada.</p></div><div className="mt-14">{unlocked ? <div className="glass mx-auto max-w-2xl rounded-3xl p-10 text-center"><p className="text-xs font-bold uppercase tracking-[0.28em] text-primary">Diagnóstico concluído</p><h3 className="mt-4 text-3xl">Sua oferta foi liberada</h3><p className="mt-3 text-muted-foreground">Role para baixo para ver o plano montado a partir das suas respostas.</p></div> : <Quiz onComplete={handleComplete} />}</div></section>
 
       {unlocked && <div ref={offerRef}>
         <section className="px-6 py-28"><div className="mx-auto max-w-5xl"><div className="glass glow rounded-[2rem] p-8 sm:p-14"><p className="text-xs font-bold uppercase tracking-[0.28em] text-primary">Oferta personalizada</p><h2 className="mt-5 text-4xl leading-[1.05] sm:text-6xl">Seu maior travamento hoje:<br /><span className="text-gradient-blue">{answers["desafio"] ?? "sua relação com o dinheiro"}</span></h2><p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Com base nas suas respostas, o ecossistema completo é o caminho mais curto: o ebook trata a raiz, a reprogramação de 7 dias muda o padrão, o desafio de 30 dias cria o hábito, o diário mantém a consciência e o NUMA sustenta tudo no dia a dia.</p>
